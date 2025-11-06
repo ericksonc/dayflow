@@ -16,7 +16,7 @@ import Sentry
 private enum C {
     static let targetHeight = 1080               // Target ~1080p resolution
     static let chunk  : TimeInterval = 15        // seconds per file
-    static let fps    : Int32        = 1         // keep @ 1 fps - NOTE: This is intentionally low!
+    static let frameIntervalSeconds : Int32 = 5  // Capture 1 frame every 5 seconds (0.2 FPS) - optimized for token cost
 }
 
 private enum SCStreamErrorCode: Int {
@@ -287,7 +287,7 @@ final class ScreenRecorder: NSObject, SCStreamOutput {
             cfg.height              = evenTargetHeight
             cfg.capturesAudio       = false
             cfg.pixelFormat         = kCVPixelFormatType_32BGRA
-            cfg.minimumFrameInterval = CMTime(value: 1, timescale: C.fps)
+            cfg.minimumFrameInterval = CMTime(value: Int64(C.frameIntervalSeconds), timescale: 1)
             
             // Store dimensions for later use
             recordingWidth = targetWidth
